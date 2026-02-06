@@ -1,0 +1,27 @@
+meta {
+  name: Create Test Request In Bruno
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/store/inventory
+  body: none
+  auth: inherit
+}
+
+tests {
+  test("Status is 200", function () {
+    expect(res.getStatus()).to.equal(200);
+  });
+  
+  test("Response is object", function () {
+    let body = res.getBody();
+    expect(typeof body).to.equal("object");
+  });
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
